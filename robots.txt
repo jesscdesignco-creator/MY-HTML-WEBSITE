@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: meta-externalfetcher
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+Sitemap: https://jesscdesign.ca/sitemap.xml
