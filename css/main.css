@@ -4373,26 +4373,31 @@ footer .row {
     }
 }
 
-/* Custom Gallery Resets: Removes overlay, plus signs, and lightbox popups */
-#portfolio .thumb-link::before,
-#portfolio .thumb-link::after,
-#portfolio .item-folio__project-link {
-    display: none !important;
-    content: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
+
+/* make the entire portoflio card link clickable and fix the overlay */
+.item-folio__thumb{
+    position: relative;
 }
-#portfolio .item-folio__thumb img {
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
+
+.item-folio__thumb a{
+    display: block;
+    position: relative;
+    z-index: 2;
 }
-#portfolio .item-folio__thumb a.thumb-link {
-    cursor: default !important;
+
+/* Ensure the dark hover overlay doesn't block clicks or stay stuck on dark */
+.item-folio__thumb a::before,
+.item-folio__thumb a::after {
+    pointer-events: none;
 }
-.pswp, .pswp--open, .lightbox-backdrop {
-    display: none !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+
+/* Keep the text readable on hover without blocking clicks to the link underneath */
+.item-folio__text {
+    pointer-events: none;
+    z-index: 3;
 }
+    #portoflio .item-folio,
+    #portfolio .item-folio * {
+        cursor: pointer !important;
+    }
 

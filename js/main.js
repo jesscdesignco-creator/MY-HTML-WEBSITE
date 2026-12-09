@@ -256,6 +256,7 @@
         });
 
         $('.portfolio-slider').slick({
+            draggable: true,
             arrows: false,
             dots: true,
             infinite: true,
@@ -280,6 +281,23 @@
                 }
             ]
         });
+        // Allow dragging the portoflio sliderwhile still opening the links
+
+        var  isDraggingPortfolio = false;
+        $('.portfolio-slider')
+         .on('mousedown', function() { isDraggingPortfolio = false; })
+         .on('mousemove', function() { isDraggingPortfolio = true; })
+         .on('click', '.item-folio', function(e) {
+             if (isDraggingPortfolio) {
+                 e.preventDefault();
+                 return false;
+             }
+             var url = $(this).find('a') .first() .attr('href');
+             if  (url && url  !== '#') {
+              window.location.href = url;
+             }
+            
+         });
 
         function setPortfolioCenterBox() {
             var slider = $('.portfolio-slider');
@@ -509,7 +527,7 @@
         clPreloader();
         clMenuOnScrolldown();
         clOffCanvas();
-        clPhotoswipe();
+      //  clPhotoswipe();
         clStatCount();
         clMasonryFolio();
         clSlickSlider();
